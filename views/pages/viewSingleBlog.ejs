@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= blog.blogTitle %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap 5 CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background-color: #f0f2f5;
+      }
+      .blog-card {
+        max-width: 900px;
+        margin: 50px auto;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+      }
+      .blog-image {
+        width: 100%;
+        height: auto;
+        max-height: 450px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+      }
+      .blog-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+      .blog-description {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+        text-align: justify;
+      }
+      .blog-author {
+        font-size: 1rem;
+        color: #555;
+        font-style: italic;
+        text-align: right;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="blog-card">
+        <!-- Blog Image -->
+        <img src="<%= blog.blogImage %>" alt="Blog Image" class="blog-image" />
+
+        <!-- Blog Title -->
+        <h1 class="blog-title"><%= blog.blogTitle %></h1>
+
+        <!--blog views-->
+        <label>Total views <%= blog.views %></label>
+
+        <!-- Blog Description -->
+        <p class="blog-description"><%= blog.blogDescription %></p>
+
+        <!-- Blog Author -->
+        <p class="blog-author"><%= blog.createdBy %></p>
+
+        <form
+          action="/api/v1/users/Comment/<%= blog._id %>"
+          method="POST"
+          class="mb-4"
+        >
+          <div class="mb-3">
+            <label for="commentContent" class="form-label">Comments</label>
+            <textarea
+              class="form-control"
+              id="commentContent"
+              name="commentContent"
+              rows="4"
+              placeholder="Write your comment..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Comment</button>
+        </form>
+
+        <%- include("./viewComments",{comment}) %>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<div class="container mt-5">
+  <h2 class="mb-4">Comments on this Blog</h2>
+
+  <!-- Comment List -->
+  <div class="list-group">
+    <% comment.forEach(comment => { %>
+    <div class="list-group-item mb-3 shadow-sm p-3 rounded bg-white">
+      <h6 class="mb-1 text-primary">
+        <%= comment.commentAuthor?.fullName || "Unknown User" %>
+      </h6>
+
+      <p class="mb-0 text-dark"><%= comment.commentContent %></p>
+
+      <!-- Like/Dislike Buttons -->
+      <div class="mt-3">
+        <form
+          action="/<%= comment._id %>/likeComment"
+          method="POST"
+          class="d-inline"
+        >
+          <button type="submit" class="btn btn-sm btn-outline-success">
+            👍 Likes
+          </button>
+        </form>
+
+        <form
+          action="/<%= comment._id %>/dislikeComment"
+          method="POST"
+          class="d-inline ms-2"
+        >
+          <button type="submit" class="btn btn-sm btn-outline-danger">
+            👎 Dislike
+          </button>
+        </form>
+      </div>
+
+      <!-- Like/Dislike Count -->
+      <small class="text-muted d-block mt-2">
+        👍 <%= comment.likes || 0 %> &nbsp;&nbsp; 👎 <%= comment.dislikes || 0
+        %>
+      </small>
+
+      <!-- Show Replies -->
+      <% if (comment.replyComment && comment.replyComment.length > 0) { %>
+      <div class="mt-3 ps-3 border-start border-secondary">
+        <strong class="text-success">Replies:</strong>
+        <ul class="mb-0">
+          <% comment.replyComment.forEach(reply => { %>
+          <li><%= reply %></li>
+          <% }) %>
+        </ul>
+      </div>
+      <% } %>
+
+      <!-- Reply Form -->
+      <form
+        action="/api/v1/users/replyComment/<%= comment._id %>"
+        method="POST"
+        class="mt-3"
+      >
+        <div class="mb-2">
+          <textarea
+            name="reply"
+            class="form-control"
+            rows="2"
+            placeholder="Write a reply..."
+            required
+          ></textarea>
+        </div>
+        <button type="submit" class="btn btn-sm btn-primary">Reply</button>
+      </form>
+    </div>
+    <% }); %>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include("../partials/head") %>
+    <title>Add Blog</title>
+  </head>
+  <body>
+    <%- include("../partials/navbar") %>
+
+    <div class="container mt-5">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <h2 class="text-center mb-4">Add New Blog</h2>
+
+          <form
+            action="/api/v1/users/createBlog"
+            method="POST"
+            enctype="multipart/form-data"
+          >
+            <div class="mb-3">
+              <label for="blogImage" class="form-label">Blog Image</label>
+              <input
+                type="file"
+                class="form-control"
+                sss
+                name="blogImage"
+                id="blogImage"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="blogTitle" class="form-label">Title</label>
+              <input
+                type="text"
+                class="form-control"
+                name="blogTitle"
+                id="blogTitle"
+                placeholder="Enter blog title"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="blogDescription" class="form-label"
+                >Description</label
+              >
+              <textarea
+                class="form-control"
+                name="blogDescription"
+                id="blogDescription"
+                rows="5"
+                placeholder="Write your blog content here..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              Publish Blog
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <%- include("../partials/script") %>
+  </body>
+</html>

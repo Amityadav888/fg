@@ -1,0 +1,69 @@
+<!-- views/partials/navbar.ejs -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">Blogify</a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavDropdown"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+
+        <% if (user) { %>
+        <li class="nav-item">
+          <a class="nav-link" href="/createBlog">Add Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/viewCreatedBlogs">View Blog</a>
+        </li>
+        <% } %>
+
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="userDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+          >
+            Account
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="userDropdown">
+            <% if (!user) { %>
+            <li>
+              <a class="dropdown-item" href="/register">Register</a>
+            </li>
+            <li><a class="dropdown-item" href="/login">Login</a></li>
+            <% } else { %>
+            <li>
+              <a class="dropdown-item text-danger" href="/logout">Logout</a>
+            </li>
+            <% } %>
+          </ul>
+        </li>
+      </ul>
+
+      <% if (user) { %>
+      <span class="navbar-text text-light">
+        Welcome, <%= user.fullName %>
+        <img
+          src="<%= user.profileImage %>"
+          alt="Profile Image"
+          class="img-fluid rounded-circle"
+          width="50"
+          height="50"
+        />
+      </span>
+      <% } %>
+    </div>
+  </div>
+</nav>
